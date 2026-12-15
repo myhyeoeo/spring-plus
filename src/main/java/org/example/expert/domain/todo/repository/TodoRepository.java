@@ -10,7 +10,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-public interface TodoRepository extends JpaRepository<Todo, Long> {
+public interface TodoRepository extends JpaRepository<Todo, Long>, TodoCustomRepository {
 
 	// 할 일 검색시 weather 조건으로도 검색할 수 있게
 	@Query("SELECT t FROM Todo t " +
@@ -26,6 +26,7 @@ public interface TodoRepository extends JpaRepository<Todo, Long> {
 		Pageable pageable
 	);
 
+	// QueryDSL로 변경 , N+1문제 나지않도록
 	@Query("SELECT t FROM Todo t " +
 		"LEFT JOIN t.user " +
 		"WHERE t.id = :todoId")
