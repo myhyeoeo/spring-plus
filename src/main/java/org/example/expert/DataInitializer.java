@@ -1,9 +1,10 @@
 package org.example.expert;
 
-// import org.example.expert.config.PasswordEncoder;
 import org.example.expert.config.PasswordEncoder;
 import org.example.expert.domain.comment.entity.Comment;
 import org.example.expert.domain.comment.repository.CommentRepository;
+import org.example.expert.domain.manager.entity.Manager;
+import org.example.expert.domain.manager.repository.ManagerRepository;
 import org.example.expert.domain.todo.entity.Todo;
 import org.example.expert.domain.todo.repository.TodoRepository;
 import org.example.expert.domain.user.entity.User;
@@ -23,6 +24,7 @@ public class DataInitializer implements CommandLineRunner {
 	private final UserRepository userRepository;
 	private final TodoRepository todoRepository;
 	private final CommentRepository commentRepository;
+	private final ManagerRepository managerRepository;
 	private final PasswordEncoder passwordEncoder;
 
 	@Override
@@ -62,6 +64,15 @@ public class DataInitializer implements CommandLineRunner {
 			new Comment("댓글 10 - todo6", user1, todo6)
 		);
 
+		List<Manager> managers = List.of(
+			new Manager(user1, todo1),
+			new Manager(user2, todo1),
+			new Manager(user2, todo2),
+			new Manager(user3, todo3),
+			new Manager(admin, todo4)
+		);
+
 		commentRepository.saveAll(comments);
+		managerRepository.saveAll(managers);
 	}
 }
