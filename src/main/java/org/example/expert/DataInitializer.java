@@ -1,6 +1,10 @@
 package org.example.expert;
 
+import java.util.List;
+
 import org.example.expert.config.PasswordEncoder;
+import org.example.expert.domain.chatroom.entity.Chatroom;
+import org.example.expert.domain.chatroom.repository.ChatroomRepository;
 import org.example.expert.domain.comment.entity.Comment;
 import org.example.expert.domain.comment.repository.CommentRepository;
 import org.example.expert.domain.manager.entity.Manager;
@@ -15,8 +19,6 @@ import org.springframework.stereotype.Component;
 
 import lombok.RequiredArgsConstructor;
 
-import java.util.List;
-
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
@@ -25,10 +27,15 @@ public class DataInitializer implements CommandLineRunner {
 	private final TodoRepository todoRepository;
 	private final CommentRepository commentRepository;
 	private final ManagerRepository managerRepository;
+	private final ChatroomRepository chatroomRepository;
 	private final PasswordEncoder passwordEncoder;
 
 	@Override
 	public void run(String... args) {
+		if (chatroomRepository.count() == 0) {
+			chatroomRepository.save(new Chatroom("전체 채팅방"));
+		}
+
 		if (todoRepository.count() > 0) {
 			return;
 		}
