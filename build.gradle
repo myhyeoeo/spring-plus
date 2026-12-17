@@ -54,7 +54,7 @@ dependencies {
     testImplementation 'org.springframework.security:spring-security-test'
 
     // WebScoket
-    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+//    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-websocket'
 }
 
